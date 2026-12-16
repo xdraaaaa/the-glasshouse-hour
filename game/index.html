@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Glasshouse Hour — a spot-the-difference hunt</title>
+<meta name="description" content="Five hand-painted rooms, seven quiet changes in each. Find every difference between the twin pictures before the hour runs out.">
+<meta name="theme-color" content="#1e3524">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f6b3a'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffe9a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div id="brand-text">
+        <h1>The Glasshouse Hour</h1>
+        <p id="room-line">a spot-the-difference hunt in five rooms</p>
+      </div>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <div id="counter-main"><span id="found-count">0</span> of 7 found</div>
+      <div id="counter-remain"><span id="remain-count">7</span> REMAINING</div>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Time</label><strong id="stat-time">0:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="stat-score">0</strong></div>
+      <div class="stat" id="stat-streak-wrap"><label>Streak</label><strong id="stat-streak">—</strong></div>
+    </div>
+    <nav id="tools" aria-label="Game tools">
+      <button id="btn-hint" type="button" title="Hint (H) — costs 50 points">Hint <span id="hint-count">3</span></button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">Sound</button>
+      <button id="btn-full" type="button" title="Fullscreen (F)">Full</button>
+      <button id="btn-menu" type="button" title="Rooms (L)">Rooms</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-room"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="cv-left" width="560" height="420" aria-label="Original picture"></canvas></div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="divider-dots"></span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag twin">TWIN</span><span class="panel-room"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="cv-right" width="560" height="420" aria-label="Twin picture with seven differences"></canvas></div>
+    </figure>
+
+    <section id="overlay" hidden>
+      <div id="overlay-card"></div>
+    </section>
+  </main>
+
+  <footer id="bottombar">
+    <p id="message">Pick a room to begin the hunt.</p>
+    <p id="keys">Click either picture · Arrows/WASD aim · Enter mark · H hint · P pause · M sound · F fullscreen · L rooms</p>
+  </footer>
+</div>
+<noscript><p style="text-align:center;padding:20px;font-family:Georgia,serif">The Glasshouse Hour needs JavaScript to paint its rooms.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
